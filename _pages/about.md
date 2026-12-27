@@ -2,6 +2,7 @@
 layout: single
 title: Few words about blog
 permalink: /about/
+author_profile: true
 ---
 
  Congratulations! You choose right path and enter my blog. I start it long time ago but unfortunatly I haven't got much time and I just forgot about it... but now time has come to clean it up and move to another level.

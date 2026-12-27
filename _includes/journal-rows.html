@@ -1,0 +1,7 @@
+{% for post in include.posts %}
+  <li{% if include.search %} data-search="{{ post.excerpt | markdownify | strip_html | strip | escape }} {{ post.tags | join: ' ' | escape }}"{% endif %}>
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time>
+    <a href="{{ post.url | relative_url }}">{{ post.title | strip | escape }}</a>
+    <span class="row-arrow" aria-hidden="true">↗</span>
+  </li>
+{% endfor %}

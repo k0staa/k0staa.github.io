@@ -1,11 +1,9 @@
-# main links
 main:
-  - title: "About"
+  - title: Archive
+    url: /#journal-archive
+  - title: About
     url: /about/
-  - title: "All tags"
-    url: /tags
-    # - title: "Sample Posts"
-    # url: /year-archive/
-  # - title: "Sample Collections"
-  #   url: /collection-archive/
-  
+  - title: Tags
+    url: /tags/
+  - title: Search
+    url: /search/

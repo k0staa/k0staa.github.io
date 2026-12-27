@@ -1,14 +1,10 @@
-FROM iron/ruby
-RUN apk update && apk upgrade \
-    && apk add build-base ruby-rdoc ruby-irb ruby-dev libffi-dev zlib-dev libxml2-dev libxslt nodejs \
-    && rm -rf /var/cache/apk/* 
-RUN gem install bundler
-ADD Gemfile* /tmp/
-WORKDIR /tmp
+FROM ruby:3.3-bookworm
+
+WORKDIR /blog
+COPY Gemfile Gemfile.lock ./
+ENV BUNDLE_FROZEN=true
 RUN bundle install
 
-VOLUME ["/blog"]
-WORKDIR /blog
-
-EXPOSE 4000
+EXPOSE 4001
+CMD ["./start_locally.sh"]
 

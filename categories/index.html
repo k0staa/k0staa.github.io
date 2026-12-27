@@ -1,23 +1,17 @@
 ---
 layout: single
 title: Categories
-comments: false
 ---
- 
 <div id="archives">
-{% for category in site.categories %}
-  <div class="archive-group">
-    {% capture category_name %}{{ category | first }}{% endcapture %}
-    <div id="#{{ category_name | slugize }}"></div>
-    <p></p>
-    
-    <h3 class="category-head">{{ category_name }}</h3>
-    <a name="{{ category_name | slugize }}"></a>
-    {% for post in site.categories[category_name] %}
-    <article class="archive-item">
-      <h4><a href="{{ site.baseurl }}{{ post.url }}">{{post.title}}</a></h4>
-    </article>
-    {% endfor %}
-  </div>
-{% endfor %}
+  {% for category in site.categories %}
+    {% assign category_posts = category[1] %}
+    <section class="index-section">
+      <h2 id="{{ category[0] | slugify }}">{{ category[0] | escape }}</h2>
+      <ol class="journal-list" role="list">
+        {% include journal-rows.html posts=category_posts %}
+      </ol>
+    </section>
+  {% else %}
+    <p>Browse the journal by <a href="{{ '/tags/' | relative_url }}">tag</a> or visit <a href="{{ '/#journal-archive' | relative_url }}">the archive</a>.</p>
+  {% endfor %}
 </div>

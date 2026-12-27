@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<article class="reading-page">
+  <header class="journal-page-head">
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  {% if page.author_profile %}
+    <div class="author-profile">
+      <img src="{{ site.author.avatar | relative_url }}" alt="" width="96" height="96">
+      <div>
+        <p>{{ site.author.summary | escape }}</p>
+        <ul class="tag-list" role="list">
+          {% for link in site.author.links %}
+            <li><a href="{{ link.url | escape }}">{{ link.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+  <div{% if page.author_profile %} class="prose"{% endif %}>
+    {{ content }}
+  </div>
+</article>

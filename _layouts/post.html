@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{% assign published_assets = site.url | append: '/assets/' %}
+{% assign local_assets = '/assets/' | relative_url %}
+{% capture video_attributes %} title="Video: {{ page.title | strip | escape }}" allow="accelerometer;{% endcapture %}
+{% assign post_body = content
+  | replace: published_assets, local_assets
+  | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">'
+  | replace: ' frameborder="0" allow="accelerometer;', video_attributes %}
+<article class="reading-page">
+  <header class="journal-page-head">
+    <p class="eyebrow">Essay <span aria-hidden="true">/</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' }}</time>
+    </p>
+    <h1>{{ page.title | strip | escape }}</h1>
+    <p class="dek">{{ page.excerpt | markdownify | strip_html | strip | escape }}</p>
+  </header>
+  {% if page.header.overlay_image %}
+    <figure class="article-cover">
+      <img src="{{ page.header.overlay_image | relative_url }}" alt="">
+      {% if page.header.caption %}
+        <figcaption>{{ page.header.caption | markdownify | replace: 'http://freeforcommercialuse.net', 'https://freeforcommercialuse.net' }}</figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+  <div class="prose">
+    {{ post_body }}
+  </div>
+  {% if page.tags.size > 0 %}
+    <nav class="article-tags" aria-label="Post tags">
+      <ul class="tag-list" role="list">
+        {% for tag in page.tags %}
+          <li><a href="{{ '/tags/' | relative_url }}#{{ tag | cgi_escape }}">{{ tag | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+  <nav class="article-nav" aria-label="Adjacent posts">
+    {% if page.previous %}
+      <a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | strip | escape }}</a>
+    {% endif %}
+    {% if page.next %}
+      <a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | strip | escape }} →</a>
+    {% endif %}
+  </nav>
+</article>

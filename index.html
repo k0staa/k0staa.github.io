@@ -1,4 +1,76 @@
 ---
-layout: home
-author_profile: true
+layout: default
 ---
+{% if paginator.page > 1 %}
+  <header class="journal-page-head">
+    <p class="eyebrow">Page {{ paginator.page }} of {{ paginator.total_pages }}</p>
+    <h1>The archive</h1>
+  </header>
+  <ol class="journal-list" role="list">
+    {% include journal-rows.html posts=paginator.posts %}
+  </ol>
+  <nav class="article-nav" aria-label="Archive pages">
+    <a rel="prev" href="{{ paginator.previous_page_path | relative_url }}">← Newer posts</a>
+    {% if paginator.next_page %}
+      <a rel="next" href="{{ paginator.next_page_path | relative_url }}">Older posts →</a>
+    {% endif %}
+  </nav>
+{% else %}
+  {% assign featured = site.posts.first %}
+  {% assign latest_year = featured.date | date: '%Y' %}
+  {% assign first_year = site.posts.last.date | date: '%Y' %}
+  {% assign recent = site.posts | slice: 1, 5 %}
+  {% assign earlier_count = site.posts.size | minus: 6 %}
+  <header class="journal-masthead">
+    <h1>{{ site.title | escape }}<span aria-hidden="true">.</span></h1>
+    <p>{{ site.description | escape }}</p>
+  </header>
+  {% if featured %}
+    <article class="journal-feature">
+      <div>
+        <p class="eyebrow">Latest essay <span aria-hidden="true">/</span>
+          <time datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: '%d %b %Y' }}</time>
+        </p>
+        <h2>{{ featured.title | escape }}</h2>
+        <p class="dek">{{ featured.journal.summary | default: featured.excerpt | markdownify | strip_html | strip | escape }}</p>
+        <a class="journal-cta" href="{{ featured.url | relative_url }}">Read the essay <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="journal-art" aria-hidden="true">
+        <p class="eyebrow"><span>Fig. 01</span><span>From the notebook</span></p>
+        <div class="journal-diagram"><span>{ }</span></div>
+        <p class="eyebrow">
+          <span>{{ featured.journal.label | default: 'Latest essay' | escape }}</span><span>{{ latest_year }}</span>
+        </p>
+      </figure>
+    </article>
+  {% endif %}
+  <section class="journal-archive" id="journal-archive" aria-labelledby="archive-title">
+    <header>
+      <p class="eyebrow">{{ first_year }}{% if first_year != latest_year %}–{{ latest_year }}{% endif %}</p>
+      <h2 id="archive-title">The archive</h2>
+    </header>
+    <div>
+      <ol class="journal-list" role="list">
+        {% include journal-rows.html posts=recent %}
+      </ol>
+      {% if earlier_count > 0 %}
+        {% assign earlier = site.posts | slice: 6, earlier_count %}
+        <details>
+          <summary>
+            <span class="archive-show">Show {{ earlier_count }} earlier {% if earlier_count == 1 %}post{% else %}posts{% endif %}</span>
+            <span class="archive-hide">Hide earlier posts</span>
+          </summary>
+          <ol class="journal-list" start="6" role="list">
+            {% include journal-rows.html posts=earlier %}
+          </ol>
+        </details>
+      {% endif %}
+    </div>
+  </section>
+  <section class="journal-about" id="journal-about" aria-labelledby="about-title">
+    <p class="eyebrow">About the author</p>
+    <h2 id="about-title">{{ site.author.name | escape }}</h2>
+    <p class="about-copy">{{ site.author.summary | escape }}</p>
+    <a class="journal-cta" href="{{ '/about/' | relative_url }}">About the blog <span aria-hidden="true">↗</span></a>
+  </section>
+{% endif %}

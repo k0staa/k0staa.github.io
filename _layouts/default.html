@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | escape }}">
+  <head>
+    {% include head.html %}
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="shell">
+      <div class="edition">
+        {% if paginator.page == 1 or page.url == '/' %}
+          <p class="eyebrow"><strong>Published by</strong> {{ site.author.name | escape }}</p>
+        {% else %}
+          <a class="journal-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}<span aria-hidden="true">.</span></a>
+        {% endif %}
+        <nav class="site-nav" aria-label="Main navigation">
+          {% for link in site.data.navigation.main %}
+            <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="content" tabindex="-1">
+      {{ content }}
+    </main>
+    <footer class="site-footer shell">
+      <span>{{ site.title | escape }} / {{ site.author.name | escape }}</span>
+      <nav aria-label="Footer navigation">
+        <a href="{{ '/categories/' | relative_url }}">Categories</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+---
+layout: single
+title: Search the journal
+---
+<div class="journal-search" role="search" hidden>
+  <label for="query">Search post titles, summaries, and tags</label>
+  <input id="query" type="search" maxlength="160" autocomplete="off" aria-controls="search-results">
+  <p id="search-status" role="status"></p>
+</div>
+<noscript><p>Browse all posts below or <a href="{{ '/tags/' | relative_url }}">browse by tag</a>.</p></noscript>
+<ol class="journal-list" id="search-results" role="list">
+  {% include journal-rows.html posts=site.posts search=true %}
+</ol>
+<script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
