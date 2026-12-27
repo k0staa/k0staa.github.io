@@ -301,6 +301,29 @@ details[open] .archive-hide {
   font: 1.12rem/1.65 var(--serif);
 }
 
+.journal-about .author-portrait {
+  display: block;
+  width: clamp(7rem, 24vw, 9rem);
+  height: auto;
+  margin-block-start: 1rem;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+@media (min-width: 54rem) {
+  .journal-about {
+    position: relative;
+  }
+
+  .journal-about .author-portrait {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 0;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;

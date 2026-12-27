@@ -72,5 +72,7 @@ layout: default
     <h2 id="about-title">{{ site.author.name | escape }}</h2>
     <p class="about-copy">{{ site.author.summary | escape }}</p>
     <a class="journal-cta" href="{{ '/about/' | relative_url }}">About the blog <span aria-hidden="true">↗</span></a>
+    <img class="author-portrait" src="{{ '/assets/images/journal-author.jpg' | relative_url }}"
+      alt="Portrait of {{ site.author.name | escape }}" width="336" height="408">
   </section>
 {% endif %}
